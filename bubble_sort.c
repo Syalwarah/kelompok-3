@@ -16,7 +16,6 @@ int main() {
             return 1;
         }
 
-        // Membuat angka acak
         for (int i = 0; i < jumlah; i++) {
             angka[i] = rand() % 10000;
         }
