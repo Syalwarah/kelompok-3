@@ -2,52 +2,82 @@
 #include <stdlib.h>
 #include <time.h>
 
-void merge(int arr[], int temp[], int kiri, int tengah, int kanan) {
-  int i = kiri, j = tengah + 1, k = kiri;
+  void gabungkanAngka(int angka[], int kiri, int tengah, int kanan) {
+     int n1 = tengah - kiri + 1;
+     int n2 = kanan - tengah;
 
-  while (i <= tengah && j <= kanan) {
-    if (arr[i] <= arr[j]) temp[k++] = arr[i++];
-    else                  temp[k++] = arr[j++];
-  }
-  while (i <= tengah) temp[k++] = arr[i++];
-  while (j <= kanan)  temp[k++] = arr[j++];
+     int *kiriSementara = malloc(n1 * sizeof(int));
+     int *kananSementara = malloc(n2 * sizeof(int));
 
-  for (k = kiri; k <= kanan; k++) arr[k] = temp[k];
-}
+     for (int i = 0; i < n1; i++) {
+        kiriSementara[i] = angka[kiri + i];
+     } 
+     for (int i =0; i < n2; i++) {  
+        kananSementara[i] = angka[tengah + 1 + i];
+     }
+        int i = 0;
+        int j = 0;
+        int k = kiri;
 
-void mergeSort(int arr[], int temp[], int kiri, int kanan) {
-  if (kiri < kanan) {
-    int tengah = (kiri + kanan) / 2;
-    mergeSort(arr, temp, kiri, tengah);
-    mergeSort(arr, temp, tengah + 1, kanan);
-    merge(arr, temp, kiri, tengah, kanan);
-  }
-}
+        while (i < n1 && j < n2) {
 
+           if(kiriSementara[i] <= kananSementara[j]){
+              angka[k] = kiriSementara[i];
+              i++;
+            } 
+            else {
+              angka[k] = kananSementara[j];
+              j++;
+            }
+            k++;
+        }
+        while (i < n1) {
+            angka[k] = kiriSementara[i];
+            i++;
+            k++;
+        }
+        while (j < n2) {
+            angka[k] = kananSementara[j];
+            j++;
+            k++;
+        }
+        free(kiriSementara);
+        free(kananSementara);
+      
+   }
+   void urutkanAngka(int angka[], int kiri, int kanan) {
+      if (kiri < kanan) {
+         int tengah = (kiri + kanan) / 2;
+         urutkanAngka(angka, kiri, tengah);
+         urutkanAngka(angka, tengah + 1, kanan);
+         gabungkanAngka(angka, kiri, tengah, kanan);
+      }
+   }
+   
 int main() {
-  int ukuran[] = {100, 1000, 3000};
-  int ulang = 1000;  
+    srand(time(NULL));
+    int ukuran[] = {100, 1000, 3000};
+    for (int x = 0; x < 3; x++) {
+        int jumlah = ukuran[x];
+        int *angka = malloc(jumlah * sizeof(int));
+        if (angka == NULL) {
+            printf("Memori Gagal!\n");
+            return 1;
+        }
+            for (int i = 0; i < jumlah; i++) {
+                angka[i] = rand() % 10000;
+            }
+                double memori = jumlah * sizeof(int) / 1024.0;
+                clock_t waktu_mulai = clock();
+               urutkanAngka(angka, 0, jumlah - 1);
+               clock_t waktu_selesai  = clock();
+               double waktu = (double)(waktu_selesai - waktu_mulai) / CLOCKS_PER_SEC;
 
-  for (int u = 0; u < 3; u++) {
-    int n = ukuran[u];
-    int *arr  = malloc(n * sizeof(int));
-    int *temp = malloc(n * sizeof(int));
+             printf("\nJumlah Data: %d\n", jumlah);
+             printf("Memori: %.2f KB\n", memori);
+             printf("Waktu Pengurutan: %.6f detik\n", waktu);
+             free(angka);
 
-    clock_t mulai = clock();
-    for (int r = 0; r < ulang; r++) {
-      for (int i = 0; i < n; i++) arr[i] = rand() % 10000; 
-      mergeSort(arr, temp, 0, n - 1);
-    }
-    double ms = (double)(clock() - mulai) / CLOCKS_PER_SEC * 1000 / ulang;
-
-    int memori = n * sizeof(int) * 2;  
-
-    printf("n = %d\n", n);
-    printf("  Memori : %d KB (%.1f KB/data)\n", memori, (double)memori / (1024 * n));
-    printf("  Waktu  : %.4f ms (%.0f ns/data)\n\n", ms, ms * 1e6 / n);
-
-    free(arr);
-    free(temp);
-  }
-  return 0;
-}
+      }
+      return 0;
+   }
