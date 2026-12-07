@@ -7,23 +7,23 @@
 5. Reina Mounica (1251170108)
 6. Inesa Aryani (1251170114)
 
-## 1. Tujuan Pengujian
+## Tujuan Pengujian
 
 
 
-## 2. Implementasi dan Pengujian Program
+## Implementasi dan Pengujian Program
 
 
-## 3. Analisis Perbandingan 3 Algoritma
+## Analisis Perbandingan 3 Algoritma
 
 
-## 4. Grafik Hasil Analisis
+## Grafik Hasil Analisis
 
 
-## 5. Rekomendasi Penggunaan Algoritma
+## Rekomendasi Penggunaan Algoritma
 
 
 
-## 6. Kesimpulan
+## Kesimpulan
 
 
