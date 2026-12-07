@@ -2,70 +2,82 @@
 #include <stdlib.h>
 #include <time.h>
 
-int bagi(int angka[], int awal, int akhir) {
-    int pivot = angka[akhir];
-    int i = awal - 1;
+  void gabungkanAngka(int angka[], int kiri, int tengah, int kanan) {
+     int n1 = tengah - kiri + 1;
+     int n2 = kanan - tengah;
 
-    for (int j = awal; j < akhir; j++) {
-        if (angka[j] < pivot) {
-            i++;
+     int *kiriSementara = malloc(n1 * sizeof(int));
+     int *kananSementara = malloc(n2 * sizeof(int));
 
-            int sementara = angka[i];
-            angka[i] = angka[j];
-            angka[j] = sementara;
+     for (int i = 0; i < n1; i++) {
+        kiriSementara[i] = angka[kiri + i];
+     } 
+     for (int i =0; i < n2; i++) {  
+        kananSementara[i] = angka[tengah + 1 + i];
+     }
+        int i = 0;
+        int j = 0;
+        int k = kiri;
+
+        while (i < n1 && j < n2) {
+
+           if(kiriSementara[i] <= kananSementara[j]){
+              angka[k] = kiriSementara[i];
+              i++;
+            } 
+            else {
+              angka[k] = kananSementara[j];
+              j++;
+            }
+            k++;
         }
-    }
-
-    int sementara = angka[i + 1];
-    angka[i + 1] = angka[akhir];
-    angka[akhir] = sementara;
-
-    return i + 1;
-}
-
-void quickSort(int angka[], int awal, int akhir) {
-    if (awal < akhir) {
-        int posisi = bagi(angka, awal, akhir);
-
-        quickSort(angka, awal, posisi - 1);
-        quickSort(angka, posisi + 1, akhir);
-    }
-}
-
+        while (i < n1) {
+            angka[k] = kiriSementara[i];
+            i++;
+            k++;
+        }
+        while (j < n2) {
+            angka[k] = kananSementara[j];
+            j++;
+            k++;
+        }
+        free(kiriSementara);
+        free(kananSementara);
+      
+   }
+   void urutkanAngka(int angka[], int kiri, int kanan) {
+      if (kiri < kanan) {
+         int tengah = (kiri + kanan) / 2;
+         urutkanAngka(angka, kiri, tengah);
+         urutkanAngka(angka, tengah + 1, kanan);
+         gabungkanAngka(angka, kiri, tengah, kanan);
+      }
+   }
+   
 int main() {
     srand(time(NULL));
-
     int ukuran[] = {100, 1000, 3000};
-
     for (int x = 0; x < 3; x++) {
         int jumlah = ukuran[x];
         int *angka = malloc(jumlah * sizeof(int));
-
         if (angka == NULL) {
-            printf("Memori gagal!\n");
+            printf("Memori Gagal!\n");
             return 1;
         }
+            for (int i = 0; i < jumlah; i++) {
+                angka[i] = rand() % 10000;
+            }
+                double memori = jumlah * sizeof(int) / 1024.0;
+                clock_t waktu_mulai = clock();
+               urutkanAngka(angka, 0, jumlah - 1);
+               clock_t waktu_selesai  = clock();
+               double waktu = (double)(waktu_selesai - waktu_mulai) / CLOCKS_PER_SEC;
 
-        for (int i = 0; i < jumlah; i++) {
-            angka[i] = rand() % 10000;
-        }
+             printf("\nJumlah Data: %d\n", jumlah);
+             printf("Memori: %.2f KB\n", memori);
+             printf("Waktu Pengurutan: %.6f detik\n", waktu);
+             free(angka);
 
-        double memori = jumlah * sizeof(int) / 1024.0;
-
-        clock_t mulai = clock();
-
-        quickSort(angka, 0, jumlah - 1);
-
-        clock_t selesai = clock();
-
-        double waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
-
-        printf("\nJumlah Data: %d\n", jumlah);
-        printf("Memori: %.2f KB\n", memori);
-        printf("Waktu: %.6f detik\n", waktu);
-
-        free(angka);
-    }
-
-    return 0;
-}
+      }
+      return 0;
+   }
