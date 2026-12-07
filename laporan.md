@@ -1,4 +1,4 @@
-# Laporan Analisis Perbandingan Kinerja Tiga Algoritma Berdasarkan Waktu Eksekusi dan Penggunaan Memori Menggunakan Bahasa Pemrograman C
+# Laporan Analisis Perbandingan Tiga Algoritma Berdasarkan Waktu Eksekusi dan Penggunaan Memori Menggunakan Bahasa Pemrograman C
 **Kelompok 3:**
 1. Nabila Aulia (1251170035)
 2. Naila Islamiyati (1251170036)
